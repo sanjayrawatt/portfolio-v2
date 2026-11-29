@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script>
+      (function () {
+        try {
+          var t = localStorage.getItem("theme");
+          if (t === "light" || t === "dark") document.documentElement.dataset.theme = t;
+        } catch (e) {}
+      })();
+    </script>
+    <title>Sanjay Singh Rawat | Software Engineer</title>
+    <meta
+      name="description"
+      content="Sanjay Singh Rawat, Software Engineer (SDE-1) at RxMen. Real-time systems with NestJS, Angular and Socket.io, fast database queries, and full-stack projects. LeetCode Guardian, top 1.3%."
+    />
+    <meta name="author" content="Sanjay Singh Rawat" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f5f5f7" />
+    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#000000" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Sanjay Singh Rawat | Software Engineer" />
+    <meta property="og:description" content="Real-time systems, fast queries and full-stack projects. SDE-1 at RxMen." />
+    <meta property="og:image" content="/og.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Sanjay Singh Rawat",
+        "jobTitle": "Software Engineer",
+        "worksFor": { "@type": "Organization", "name": "RxMen" },
+        "address": { "@type": "PostalAddress", "addressLocality": "Delhi", "addressCountry": "IN" },
+        "alumniOf": "Graphic Era Hill University",
+        "sameAs": [
+          "https://www.linkedin.com/in/sanjay-singh-rawat-2483471a6/",
+          "https://github.com/sanjayrawatt",
+          "https://leetcode.com/u/daemon_T/"
+        ]
+      }
+    </script>
+  </head>
+  <body>
+    <div id="root"><!--app-html--></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

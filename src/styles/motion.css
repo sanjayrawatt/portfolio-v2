@@ -1,0 +1,261 @@
+@layer components {
+  .hero-rise > * {
+    animation: rise 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  }
+  .hero-rise > :nth-child(2) { animation-delay: 70ms; }
+  .hero-rise > :nth-child(3) { animation-delay: 140ms; }
+  .hero-rise > :nth-child(4) { animation-delay: 210ms; }
+
+  .hero-title {
+    background: linear-gradient(180deg, var(--title-from) 35%, var(--title-to) 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .showcase {
+    height: 380vh;
+    view-timeline-name: --show;
+  }
+  .show-stage {
+    position: sticky;
+    top: 48px;
+    height: calc(100svh - 48px);
+    display: grid;
+    align-content: center;
+    gap: 26px;
+    overflow: hidden;
+  }
+  .device-group {
+    position: relative;
+    width: min(900px, 84vw);
+    margin-inline: auto;
+  }
+  .lid {
+    position: relative;
+    aspect-ratio: 16 / 10.4;
+    background: #0d0d0f;
+    border-radius: 22px 22px 8px 8px;
+    padding: 2.3% 2.3% 3.4%;
+    box-shadow: inset 0 0 0 2px #2b2b2f, 0 60px 140px -50px var(--device-glow);
+  }
+  .lid::before {
+    content: "";
+    position: absolute;
+    top: 1%;
+    left: 50%;
+    width: 1.1%;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: #1f1f23;
+    translate: -50% 0;
+  }
+  .screen,
+  .phone-screen {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background: #111;
+  }
+  .screen {
+    border-radius: 6px;
+  }
+  .screen img,
+  .phone-screen img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top center;
+  }
+  .laptop-base {
+    height: clamp(10px, 1.6vw, 16px);
+    margin: 0 -7%;
+    border-radius: 0 0 18px 18px / 0 0 12px 12px;
+    background: linear-gradient(#e3e3e6, #9b9ba1 70%, #6e6e73);
+    position: relative;
+  }
+  .laptop-base::before {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: 0;
+    width: 15%;
+    height: 45%;
+    translate: -50% 0;
+    border-radius: 0 0 8px 8px;
+    background: #b9b9be;
+  }
+  .phone {
+    position: absolute;
+    right: -4%;
+    bottom: -5%;
+    width: 21%;
+    aspect-ratio: 390 / 844;
+    padding: 1.4%;
+    border-radius: 16% / 7.4%;
+    background: #0d0d0f;
+    box-shadow: inset 0 0 0 2px #2b2b2f, 0 40px 80px -24px rgb(0 0 0 / 0.75);
+  }
+  .phone-screen {
+    border-radius: 13.5% / 6.2%;
+  }
+  .phone-screen::before {
+    content: "";
+    position: absolute;
+    top: 1.8%;
+    left: 50%;
+    z-index: 1;
+    width: 30%;
+    height: 3.4%;
+    translate: -50% 0;
+    border-radius: 999px;
+    background: #000;
+  }
+  .captions {
+    position: relative;
+    height: 128px;
+    text-align: center;
+  }
+  .captions > li {
+    position: absolute;
+    inset: 0;
+  }
+  .dots {
+    display: flex;
+    gap: 8px;
+    justify-content: center;
+  }
+  .dots > i {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--dot);
+  }
+  .dots > .dot-1 {
+    background: var(--dot-on);
+  }
+
+  @supports (animation-timeline: view()) {
+    .device-group { animation: lift linear both; animation-timeline: --show; animation-range: entry 15% entry 100%; }
+    .shot-1, .shot-2, .shot-3, .shot-4, .page-1, .page-2, .dot-1, .dot-2 { animation-timeline: --show; }
+    .shot-1 { animation-name: fade-out; animation-range: contain 22% contain 28%; animation-fill-mode: both; }
+    .shot-2 { animation-name: fade-in, fade-out; animation-range: contain 22% contain 28%, contain 47% contain 53%; animation-fill-mode: both, forwards; }
+    .shot-3 { animation-name: fade-in, fade-out; animation-range: contain 47% contain 53%, contain 72% contain 78%; animation-fill-mode: both, forwards; }
+    .shot-4 { animation-name: fade-in; animation-range: contain 72% contain 78%; animation-fill-mode: both; }
+    .page-1 { animation-name: fade-out; animation-range: contain 47% contain 53%; animation-fill-mode: both; }
+    .page-2 { animation-name: fade-in; animation-range: contain 47% contain 53%; animation-fill-mode: both; }
+    .dot-1 { animation-name: dot-off; animation-range: contain 47% contain 53%; animation-fill-mode: both; }
+    .dot-2 { animation-name: dot-on; animation-range: contain 47% contain 53%; animation-fill-mode: both; }
+    .shot-1, .shot-2, .shot-3, .shot-4, .page-1, .page-2, .dot-1, .dot-2 { animation-timing-function: linear; }
+
+    .cmp { view-timeline-name: --cmp; }
+    .cmp-bar { animation: grow linear both; animation-timeline: --cmp; animation-range: entry 40% cover 45%; }
+  }
+
+  @supports not (animation-timeline: view()) {
+    .showcase { height: auto; }
+    .show-stage { position: static; height: auto; padding: 32px 0 96px; }
+    .shot-2, .shot-3, .shot-4, .page-2 { opacity: 0; visibility: hidden; }
+  }
+
+  .cmp-bar {
+    width: var(--w);
+  }
+
+  .stack-card {
+    position: sticky;
+    top: calc(76px + var(--i) * 20px);
+  }
+
+  .rail {
+    scrollbar-width: none;
+    padding-inline: max(20px, (100vw - 1100px) / 2);
+    scroll-padding-inline: max(20px, (100vw - 1100px) / 2);
+  }
+  .rail::-webkit-scrollbar {
+    display: none;
+  }
+
+  .wave > i {
+    width: 10px;
+    border-radius: 6px;
+    background: var(--accent);
+    height: 30%;
+    animation: wave 1.4s ease-in-out infinite;
+  }
+  .wave > i:nth-child(2n) { animation-delay: -0.3s; }
+  .wave > i:nth-child(3n) { animation-delay: -0.7s; }
+  .wave > i:nth-child(5n) { animation-delay: -1s; }
+
+  .copy-done {
+    animation: pop 0.35s cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+}
+
+.only-dark { display: none; }
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .logo-mono { filter: invert(1); }
+  :root:not([data-theme="light"]) .only-light { display: none; }
+  :root:not([data-theme="light"]) .only-dark { display: block; }
+}
+:root[data-theme="dark"] .logo-mono { filter: invert(1); }
+:root[data-theme="dark"] .only-light { display: none; }
+:root[data-theme="dark"] .only-dark { display: block; }
+
+@media (max-width: 767px) {
+  .showcase { height: 320vh; }
+  .device-group { width: 80vw; }
+  .phone { width: 27%; right: -6%; }
+  .captions { height: 150px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-rise > *,
+  .device-group,
+  .shot-1, .shot-2, .shot-3, .shot-4,
+  .page-1, .page-2,
+  .dot-1, .dot-2,
+  .cmp-bar,
+  .copy-done { animation: none !important; }
+  .showcase { height: auto; }
+  .show-stage { position: static; height: auto; padding: 32px 0 96px; }
+  .shot-2, .shot-3, .shot-4, .page-2 { opacity: 0; visibility: hidden; }
+  .wave > i { animation: none; height: 60%; }
+}
+
+@keyframes rise {
+  from { transform: translateY(22px); }
+}
+@keyframes lift {
+  from { scale: 0.84; translate: 0 8%; }
+  to { scale: 1; translate: 0 0; }
+}
+@keyframes fade-out {
+  from { opacity: 1; visibility: visible; }
+  to { opacity: 0; visibility: hidden; }
+}
+@keyframes fade-in {
+  from { opacity: 0; visibility: hidden; }
+  to { opacity: 1; visibility: visible; }
+}
+@keyframes dot-off {
+  from { background: var(--dot-on); }
+  to { background: var(--dot); }
+}
+@keyframes dot-on {
+  from { background: var(--dot); }
+  to { background: var(--dot-on); }
+}
+@keyframes grow {
+  from { width: 0; color: transparent; }
+}
+@keyframes wave {
+  50% { height: 100%; }
+}
+@keyframes pop {
+  50% { transform: scale(1.06); }
+}
